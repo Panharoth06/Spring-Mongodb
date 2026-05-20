@@ -11,11 +11,11 @@ import java.util.*;
 @NoArgsConstructor(access = lombok.AccessLevel.PRIVATE)
 public class FilteringFactory {
 
-    interface Converter {
-        Object convert(String value);
+    interface Converter<T> {
+        T convert(String value);
     }
 
-    private static final Map<Class, Converter> converterForClass = new HashMap<>();
+    private static final Map<Class<?>, Converter<?>> converterForClass = new HashMap<>();
 
     // add converters for all types that you want to support
     // keep it to primitive types, don't add converters for your own classes
@@ -91,7 +91,7 @@ public class FilteringFactory {
     // this method uses recursion to get the last primitive type in the nested keys by travelling down the object tree
     // this recursion method is safe because in the worst case, the number of recursive calls is equal to the number of nested keys
     // in contradiction to the popular belief, recursion is not always bad and when you need to travel down an object tree, it is the best solution
-    private static Object nestedObject(Class classParameter, String value, String[] nested) throws NoSuchFieldException, IllegalAccessException {
+    private static Object nestedObject(Class<?> classParameter, String value, String[] nested) throws NoSuchFieldException, IllegalAccessException {
         Field field = classParameter.getDeclaredField(nested[0]);
         if (nested.length > 1) {
             // if there are more nested keys, we need to travel down the object tree
